@@ -1,11 +1,11 @@
 package model;
 import java.time.LocalDate;
 public class Emprestimo {
-    private int id;
-    private Livro livro;
-    private Usuario usuario;
-    private LocalDate dataEmprestimo;
-    private LocalDate dataPrevistaDevolucao;
+    private final int id;
+    private final Livro livro;
+    private final Usuario usuario;
+    private final LocalDate dataEmprestimo;
+    private final LocalDate dataPrevistaDevolucao;
     private LocalDate dataDevolucao;
     private StatusEmprestimo status;
 

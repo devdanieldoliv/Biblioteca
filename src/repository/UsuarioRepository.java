@@ -2,10 +2,15 @@ package repository;
 import model.Livro;
 import model.Usuario;
 import java.util.ArrayList;
+import java.util.List;
+
 public class UsuarioRepository {
-    private ArrayList<Usuario> usuarios = new ArrayList<>();
-    public void adicionarUsuario(Usuario usuario){
+    private final List<Usuario> usuarios = new ArrayList<>();
+    private int proximoId = 1;
+    public void adicionarUsuario(String nome, String email, String cpf){
+        Usuario usuario = new Usuario(proximoId, nome, email, cpf);
         usuarios.add(usuario);
+        proximoId++;
     }
     public void listarUsuarios(){
         if (usuarios.isEmpty()){

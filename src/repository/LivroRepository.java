@@ -1,11 +1,16 @@
 package repository;
 import model.Livro;
-
 import java.util.ArrayList;
+import java.util.List;
+
 public class LivroRepository {
-   private ArrayList<Livro> livros = new ArrayList<>();
-    public void adicionarLivro(Livro livro){
+   private final List<Livro> livros = new ArrayList<>();
+    private int proximoId = 1;
+
+    public void adicionarLivro(String titulo, String autor, String isbn, int anoPublicacao, int quantidadeTotal){
+        Livro livro = new Livro(proximoId, titulo, autor, isbn, anoPublicacao, quantidadeTotal);
         livros.add(livro);
+        proximoId++;
     }
     public void listarLivros(){
        if (livros.isEmpty()){
@@ -13,7 +18,7 @@ public class LivroRepository {
        }
        else {
            for (Livro livro : livros){
-               System.out.println(livro.getTitulo() + " - " + livro.getAutor());
+               System.out.println(livro.getTitulo() + " - " + livro.getAutor() + " | ID: " + livro.getId());
            }
        }
     }

@@ -1,14 +1,26 @@
 package model;
 
 public class Usuario {
-    private int id;
-    private String nome;
+    private final int id;
+    private final String nome;
     private String email;
-    private String cpf;
+    private final String cpf;
     public Usuario(int id, String nome, String email, String cpf){
         this.id = id;
+
+        if (nome == null || nome.isBlank()){
+            throw  new IllegalArgumentException("Nome inválido.");
+        }
         this.nome = nome;
+
+        if (email == null || email.isBlank()){
+            throw  new IllegalArgumentException("Email inválido.");
+        }
         this.email = email;
+
+        if (cpf == null || cpf.isBlank()){
+            throw  new IllegalArgumentException("CPF inválido.");
+        }
         this.cpf = cpf;
     }
 
