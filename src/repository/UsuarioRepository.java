@@ -14,11 +14,11 @@ public class UsuarioRepository {
     }
     public void listarUsuarios(){
         if (usuarios.isEmpty()){
-            System.out.println("Erro, lista vazia");
+            System.out.println("Ainda não há usuários cadastrados no momento.");
         }
         else {
             for (Usuario usuario : usuarios){
-                System.out.println(usuario.getNome() + " - " + usuario.getId());
+                System.out.println(usuario.getId() + " - " + usuario.getNome());
             }
         }
     }
@@ -28,14 +28,11 @@ public class UsuarioRepository {
                 return usuario;
             }
         }
-        return null;
+        throw new IllegalArgumentException("Usuário não encontrado.");
     }
     public Usuario removerPorId(int id){
         Usuario removido = buscarPorId(id);
-        if (removido != null){
-            usuarios.remove(removido);
-            return removido;
-        }
-        return null;
+        usuarios.remove(removido);
+       return removido;
     }
 }

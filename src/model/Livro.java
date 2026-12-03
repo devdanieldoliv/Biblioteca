@@ -4,11 +4,10 @@ public class Livro {
     private final int id;
     private final String titulo;
     private final String autor;
-    private final String isbn;
     private final int anoPublicacao;
     private final int quantidadeTotal;
     private int quantidadeDisponivel;
-    public Livro(int id, String titulo, String autor, String isbn, int anoPublicacao, int quantidadeTotal){
+    public Livro(int id, String titulo, String autor, int anoPublicacao, int quantidadeTotal){
         this.id = id;
 
         if (autor == null || autor.isBlank()){
@@ -20,11 +19,6 @@ public class Livro {
             throw new IllegalArgumentException("Título inválido.");
         }
         this.titulo = titulo;
-
-        if (isbn == null || isbn.isBlank()){
-            throw new IllegalArgumentException("Você precisa digitar um isbn válido.");
-        }
-        this.isbn = isbn;
 
         if (anoPublicacao <= 0){
             throw new IllegalArgumentException("Você precisa digitar um ano válido");
@@ -51,10 +45,6 @@ public class Livro {
         return autor;
     }
 
-    public String getIsbn() {
-        return isbn;
-    }
-
     public int getAnoPublicacao() {
         return anoPublicacao;
     }
@@ -79,5 +69,14 @@ public class Livro {
         if (quantidadeDisponivel < quantidadeTotal){
             quantidadeDisponivel++;
         }
+    }
+
+    public void exibirLivro(){
+        System.out.println("=============================");
+        System.out.println("Livro: " + getTitulo());
+        System.out.println("Autor: " + getAutor());
+        System.out.println("Ano de publicação: " + getAnoPublicacao());
+        System.out.println("Quantidade de exemplares disponíveis: " + getQuantidadeDisponivel());
+        System.out.println("ID: " + getId());
     }
 }

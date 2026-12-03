@@ -7,14 +7,14 @@ public class LivroRepository {
    private final List<Livro> livros = new ArrayList<>();
     private int proximoId = 1;
 
-    public void adicionarLivro(String titulo, String autor, String isbn, int anoPublicacao, int quantidadeTotal){
-        Livro livro = new Livro(proximoId, titulo, autor, isbn, anoPublicacao, quantidadeTotal);
+    public void adicionarLivro(String titulo, String autor, int anoPublicacao, int quantidadeTotal){
+        Livro livro = new Livro(proximoId, titulo, autor, anoPublicacao, quantidadeTotal);
         livros.add(livro);
         proximoId++;
     }
     public void listarLivros(){
        if (livros.isEmpty()){
-           System.out.println("Erro, lista vazia");
+           System.out.println("Ainda não há nenhum livro cadastrado no momento!");
        }
        else {
            for (Livro livro : livros){
@@ -22,22 +22,20 @@ public class LivroRepository {
            }
        }
     }
-    public Livro buscarPorId(int id){
+    public Livro buscarPorId(int id) {
         for (Livro livro : livros) {
-            if(livro.getId() == id){
+            if (livro.getId() == id) {
                 return livro;
             }
         }
-            return null;
+        throw new IllegalArgumentException("Livro não encontrado.");
     }
-public Livro removerPorId(int id){
-      Livro removido = buscarPorId(id);
-      if (removido != null){
-          livros.remove(removido);
-          return removido;
-      }
-      return null;
-}
+
+    public Livro removerPorId(int id) {
+        Livro removido = buscarPorId(id);
+        livros.remove(removido);
+        return removido;
+    }
     }
 
 
